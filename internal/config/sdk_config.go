@@ -4,6 +4,8 @@
 // debug settings, proxy configuration, and API keys.
 package config
 
+const DefaultNonStreamKeepAliveIntervalSeconds = 15
+
 // SDKConfig represents the application's configuration, loaded from a YAML file.
 type SDKConfig struct {
 	// ProxyURL is the URL of an optional proxy server to use for outbound requests.
@@ -42,6 +44,7 @@ type SDKConfig struct {
 	Streaming StreamingConfig `yaml:"streaming" json:"streaming"`
 
 	// NonStreamKeepAliveInterval controls how often blank lines are emitted for non-streaming responses.
+	// The config loader defaults absent values to DefaultNonStreamKeepAliveIntervalSeconds.
 	// <= 0 disables keep-alives. Value is in seconds.
 	NonStreamKeepAliveInterval int `yaml:"nonstream-keepalive-interval,omitempty" json:"nonstream-keepalive-interval,omitempty"`
 }

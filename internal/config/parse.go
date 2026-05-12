@@ -26,6 +26,7 @@ func ParseConfigBytes(data []byte) (*Config, error) {
 	cfg.RedisUsageQueueRetentionSeconds = 60
 	cfg.DisableCooling = false
 	cfg.DisableImageGeneration = DisableImageGenerationOff
+	cfg.NonStreamKeepAliveInterval = DefaultNonStreamKeepAliveIntervalSeconds
 	cfg.Pprof.Enable = false
 	cfg.Pprof.Addr = DefaultPprofAddr
 	cfg.AmpCode.RestrictManagementToLocalhost = false // Default to false: API key auth is sufficient

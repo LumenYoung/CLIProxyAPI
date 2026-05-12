@@ -136,8 +136,9 @@ ws-auth: false
 # Default is false for safety.
 enable-gemini-cli-endpoint: false
 
-# When > 0, emit blank lines every N seconds for non-streaming responses to prevent idle timeouts.
-nonstream-keepalive-interval: 0
+# Emit blank lines every N seconds for non-streaming responses to prevent idle timeouts.
+# Set to 0 to disable.
+nonstream-keepalive-interval: 15
 # Streaming behavior (SSE keep-alives + safe bootstrap retries).
 # streaming:
 #   keepalive-seconds: 15   # Default: 0 (disabled). <= 0 disables keep-alives.

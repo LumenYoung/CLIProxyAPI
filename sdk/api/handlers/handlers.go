@@ -164,9 +164,9 @@ func StreamingKeepAliveInterval(cfg *config.SDKConfig) time.Duration {
 }
 
 // NonStreamingKeepAliveInterval returns the keep-alive interval for non-streaming responses.
-// Returning 0 disables keep-alives (default when unset).
+// Returning 0 disables keep-alives.
 func NonStreamingKeepAliveInterval(cfg *config.SDKConfig) time.Duration {
-	seconds := 0
+	seconds := config.DefaultNonStreamKeepAliveIntervalSeconds
 	if cfg != nil {
 		seconds = cfg.NonStreamKeepAliveInterval
 	}
@@ -457,7 +457,7 @@ func (h *BaseAPIHandler) GetContextWithCancel(handler interfaces.APIHandler, c *
 	}
 }
 
-// StartNonStreamingKeepAlive emits blank lines every 5 seconds while waiting for a non-streaming response.
+// StartNonStreamingKeepAlive emits blank lines while waiting for a non-streaming response.
 // It returns a stop function that must be called before writing the final response.
 func (h *BaseAPIHandler) StartNonStreamingKeepAlive(c *gin.Context, ctx context.Context) func() {
 	if h == nil || c == nil {
